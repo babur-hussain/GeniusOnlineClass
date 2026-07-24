@@ -66,8 +66,8 @@ export const AiChatBar = ({ placeholder = "What do you want to learn today?" }) 
         }`}
       >
         {/* Magic Icon */}
-        <div className="pl-6 pr-3 text-google-blue animate-pulse flex-shrink-0">
-          <FaMagic size={20} />
+        <div className="pl-4 sm:pl-6 pr-2 sm:pr-3 text-google-blue animate-pulse flex-shrink-0">
+          <FaMagic size={18} className="sm:w-5 sm:h-5" />
         </div>
 
         {/* Input */}
@@ -78,17 +78,17 @@ export const AiChatBar = ({ placeholder = "What do you want to learn today?" }) 
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
           placeholder={placeholder}
-          className="w-full py-5 lg:py-6 bg-transparent outline-none text-text-primary text-lg lg:text-xl placeholder:text-text-secondary placeholder:font-light"
+          className="w-full py-4 sm:py-5 lg:py-6 bg-transparent outline-none text-text-primary text-base sm:text-lg lg:text-xl placeholder:text-text-secondary placeholder:font-light"
         />
 
         {/* Submit Button */}
-        <div className="pr-3 pl-2">
+        <div className="pr-2 sm:pr-3 pl-1 sm:pl-2">
           <button 
             type="submit"
             disabled={!query.trim() || isLoading}
-            className="flex items-center justify-center w-12 h-12 lg:w-14 lg:h-14 rounded-full bg-google-blue text-white disabled:bg-border disabled:text-text-secondary transition-all hover:scale-105 active:scale-95"
+            className="flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 rounded-full bg-google-blue text-white disabled:bg-border disabled:text-text-secondary transition-all hover:scale-105 active:scale-95"
           >
-            {isLoading ? <FaSpinner className="animate-spin" size={18} /> : <FaArrowRight size={18} />}
+            {isLoading ? <FaSpinner className="animate-spin" size={16} /> : <FaArrowRight size={16} />}
           </button>
         </div>
       </form>
@@ -98,25 +98,25 @@ export const AiChatBar = ({ placeholder = "What do you want to learn today?" }) 
         <motion.div 
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mt-4 p-5 rounded-2xl bg-white dark:bg-card border border-border shadow-lg text-left"
+          className="mt-4 p-4 sm:p-5 rounded-2xl bg-white dark:bg-card border border-border shadow-lg text-left"
         >
           {isLoading && !response && (
             <div className="flex items-center gap-3 text-text-secondary">
               <FaSpinner className="animate-spin text-google-blue" size={18} />
-              <span className="animate-pulse">Thinking...</span>
+              <span className="animate-pulse text-sm sm:text-base">Thinking...</span>
             </div>
           )}
           
           {error && (
-            <div className="text-google-red font-medium">{error}</div>
+            <div className="text-google-red font-medium text-sm sm:text-base">{error}</div>
           )}
           
           {response && (
-            <div className="flex items-start gap-4">
-              <div className="w-8 h-8 rounded-full bg-google-blue/10 text-google-blue flex items-center justify-center flex-shrink-0 mt-1">
-                <FaRobot size={16} />
+            <div className="flex items-start gap-3 sm:gap-4">
+              <div className="w-8 h-8 rounded-full bg-google-blue/10 text-google-blue flex items-center justify-center flex-shrink-0 mt-0.5">
+                <FaRobot size={14} className="sm:w-4 sm:h-4" />
               </div>
-              <div className="text-text-primary text-base leading-relaxed whitespace-pre-wrap flex-grow">
+              <div className="text-text-primary text-sm sm:text-base leading-relaxed whitespace-pre-wrap flex-grow">
                 {response}
               </div>
             </div>
@@ -124,17 +124,17 @@ export const AiChatBar = ({ placeholder = "What do you want to learn today?" }) 
         </motion.div>
       )}
 
-      {/* Suggestions */}
-      <div className="flex flex-wrap items-center justify-center gap-3 mt-6 text-sm">
-        <span className="font-medium mr-2 text-gray-500">Try asking:</span>
-        <button onClick={() => setQuery('JEE Advanced Syllabus 2026')} className="px-4 py-1.5 rounded-full bg-gradient-to-r from-blue-500 to-cyan-500 text-white font-medium hover:shadow-lg hover:shadow-blue-200 transition-all hover:-translate-y-0.5">
-          "JEE Advanced Syllabus 2026"
+      {/* Suggestions - Horizontally scrollable on mobile */}
+      <div className="flex items-center overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:overflow-visible sm:flex-wrap sm:justify-center gap-2 sm:gap-3 mt-5 sm:mt-6 text-sm no-scrollbar">
+        <span className="font-medium mr-1 sm:mr-2 text-gray-500 flex-shrink-0">Try asking:</span>
+        <button onClick={() => setQuery('JEE Advanced Syllabus 2026')} className="flex-shrink-0 px-4 py-1.5 rounded-full bg-gradient-to-r from-blue-500 to-cyan-500 text-white font-medium hover:shadow-lg hover:shadow-blue-200 transition-all hover:-translate-y-0.5">
+          "JEE Advanced 2026"
         </button>
-        <button onClick={() => setQuery('How to score 700+ in NEET?')} className="px-4 py-1.5 rounded-full bg-gradient-to-r from-green-500 to-emerald-500 text-white font-medium hover:shadow-lg hover:shadow-green-200 transition-all hover:-translate-y-0.5 hidden sm:block">
-          "How to score 700+ in NEET?"
+        <button onClick={() => setQuery('How to score 700+ in NEET?')} className="flex-shrink-0 px-4 py-1.5 rounded-full bg-gradient-to-r from-green-500 to-emerald-500 text-white font-medium hover:shadow-lg hover:shadow-green-200 transition-all hover:-translate-y-0.5">
+          "700+ in NEET?"
         </button>
-        <button onClick={() => setQuery('Best foundation course for class 10')} className="px-4 py-1.5 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 text-white font-medium hover:shadow-lg hover:shadow-purple-200 transition-all hover:-translate-y-0.5 hidden md:block">
-          "Best foundation course"
+        <button onClick={() => setQuery('Best foundation course for class 10')} className="flex-shrink-0 px-4 py-1.5 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 text-white font-medium hover:shadow-lg hover:shadow-purple-200 transition-all hover:-translate-y-0.5">
+          "Class 10 Foundation"
         </button>
       </div>
     </motion.div>

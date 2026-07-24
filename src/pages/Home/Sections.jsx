@@ -47,7 +47,7 @@ export const StatsSection = () => {
   ];
 
   return (
-    <section className="py-20 bg-white relative overflow-hidden">
+    <section className="py-12 sm:py-20 bg-white relative overflow-hidden">
       {/* Decorative blobs */}
       <div className="absolute top-0 left-0 w-72 h-72 bg-blue-100 rounded-full -translate-x-1/2 -translate-y-1/2 blur-3xl opacity-60"></div>
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-purple-100 rounded-full translate-x-1/3 translate-y-1/3 blur-3xl opacity-60"></div>
@@ -64,8 +64,8 @@ export const StatsSection = () => {
               className={`relative bg-gradient-to-br ${stat.gradient} rounded-3xl p-8 text-white text-center shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group overflow-hidden`}
             >
               <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:scale-150 transition-transform duration-500"></div>
-              <stat.icon className="mx-auto mb-4 text-white/90" size={36} />
-              <h3 className="text-4xl md:text-5xl font-black mb-2">
+              <stat.icon className="mx-auto mb-3 sm:mb-4 text-white/90" size={32} />
+              <h3 className="text-3xl sm:text-4xl md:text-5xl font-black mb-1 sm:mb-2">
                 <Counter to={stat.value} suffix={stat.suffix} decimals={stat.decimals || 0} />
               </h3>
               <p className="text-white/80 font-medium text-sm uppercase tracking-wider">{stat.label}</p>
@@ -91,7 +91,7 @@ export const FeaturesSection = () => {
   ];
 
   return (
-    <section className="py-24 bg-gradient-to-b from-gray-50 to-white relative">
+    <section className="py-16 sm:py-24 bg-gradient-to-b from-gray-50 to-white relative">
       <Container>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -99,8 +99,8 @@ export const FeaturesSection = () => {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <span className="inline-block px-4 py-1.5 rounded-full bg-blue-100 text-blue-700 font-semibold text-sm mb-4">Why Choose Us</span>
-          <h2 className="text-4xl md:text-5xl font-black text-gray-900 mb-4">
+          <span className="inline-block px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-blue-100 text-blue-700 font-semibold text-xs sm:text-sm mb-3 sm:mb-4">Why Choose Us</span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 mb-3 sm:mb-4">
             Why Students <span className="text-google-blue">Love</span> Us
           </h2>
           <p className="text-gray-500 text-lg max-w-2xl mx-auto">Everything you need to crack your dream exam, all in one place.</p>
@@ -142,7 +142,7 @@ export const CoursesSection = () => {
   ];
 
   return (
-    <section className="py-24 bg-white relative overflow-hidden">
+    <section className="py-16 sm:py-24 bg-white relative overflow-hidden">
       <div className="absolute top-1/2 left-0 w-96 h-96 bg-gradient-to-r from-blue-50 to-purple-50 rounded-full -translate-x-1/2 -translate-y-1/2 blur-3xl"></div>
       <Container className="relative z-10">
         <motion.div
@@ -151,8 +151,8 @@ export const CoursesSection = () => {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <span className="inline-block px-4 py-1.5 rounded-full bg-green-100 text-green-700 font-semibold text-sm mb-4">Our Courses</span>
-          <h2 className="text-4xl md:text-5xl font-black text-gray-900 mb-4">
+          <span className="inline-block px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-green-100 text-green-700 font-semibold text-xs sm:text-sm mb-3 sm:mb-4">Our Courses</span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 mb-3 sm:mb-4">
             Explore Our <span className="text-google-green">Courses</span>
           </h2>
           <p className="text-gray-500 text-lg max-w-2xl mx-auto">Choose the program that best fits your academic goals and ambition.</p>
@@ -201,7 +201,7 @@ export const TestimonialsSection = () => {
   ];
 
   return (
-    <section className="py-24 bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 relative overflow-hidden">
+    <section className="py-16 sm:py-24 bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 relative overflow-hidden">
       <div className="absolute top-20 right-20 w-72 h-72 bg-purple-200 rounded-full blur-3xl opacity-40"></div>
       <div className="absolute bottom-10 left-10 w-56 h-56 bg-blue-200 rounded-full blur-3xl opacity-40"></div>
 
@@ -212,8 +212,8 @@ export const TestimonialsSection = () => {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <span className="inline-block px-4 py-1.5 rounded-full bg-purple-100 text-purple-700 font-semibold text-sm mb-4">Testimonials</span>
-          <h2 className="text-4xl md:text-5xl font-black text-gray-900 mb-4">
+          <span className="inline-block px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-purple-100 text-purple-700 font-semibold text-xs sm:text-sm mb-3 sm:mb-4">Testimonials</span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 mb-3 sm:mb-4">
             What Our <span className="text-google-red">Toppers</span> Say
           </h2>
           <p className="text-gray-500 text-lg max-w-2xl mx-auto">Hear from students who cracked their dream exams with Genius.</p>
@@ -253,7 +253,7 @@ export const TestimonialsSection = () => {
    ═══════════════════════════════════════════════════════════════ */
 export const CTASection = () => {
   return (
-    <section className="py-24 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 relative overflow-hidden">
+    <section className="py-16 sm:py-24 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 relative overflow-hidden">
       <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSA2MCAwIEwgMCAwIDAgNjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMC41IiBzdHJva2Utb3BhY2l0eT0iMC4wNSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3QgZmlsbD0idXJsKCNncmlkKSIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIvPjwvc3ZnPg==')] opacity-30"></div>
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-white/5 rounded-full blur-3xl"></div>
       <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-white/5 rounded-full blur-3xl"></div>
@@ -264,23 +264,23 @@ export const CTASection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-4xl md:text-6xl font-black text-white mb-6 leading-tight">
+          <h2 className="text-3xl sm:text-4xl md:text-6xl font-black text-white mb-4 sm:mb-6 leading-tight">
             Ready to Start Your<br />
             <span className="text-yellow-300">Success Journey?</span>
           </h2>
-          <p className="text-white/80 text-xl max-w-2xl mx-auto mb-10">
+          <p className="text-white/90 sm:text-white/80 text-base sm:text-xl max-w-2xl mx-auto mb-8 sm:mb-10 px-2">
             Join 50,000+ students who have already chosen Genius Online Classes to achieve their dreams.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-5">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5">
             <Link
               to="/admissions"
-              className="px-10 py-4 bg-white text-purple-700 font-bold text-lg rounded-full hover:bg-yellow-300 hover:text-purple-800 transition-all shadow-2xl hover:shadow-yellow-300/30 hover:-translate-y-1"
+              className="w-full sm:w-auto text-center px-8 sm:px-10 py-3.5 sm:py-4 bg-white text-purple-700 font-bold text-base sm:text-lg rounded-full hover:bg-yellow-300 hover:text-purple-800 transition-all shadow-xl sm:shadow-2xl hover:shadow-yellow-300/30 hover:-translate-y-1"
             >
               Apply for Admission
             </Link>
             <a
               href="tel:+911800123456"
-              className="px-10 py-4 bg-transparent text-white font-bold text-lg rounded-full border-2 border-white/30 hover:bg-white/10 transition-all hover:-translate-y-1 flex items-center gap-3"
+              className="w-full sm:w-auto justify-center px-8 sm:px-10 py-3.5 sm:py-4 bg-transparent text-white font-bold text-base sm:text-lg rounded-full border-2 border-white/30 hover:bg-white/10 transition-all hover:-translate-y-1 flex items-center gap-3"
             >
               <FaPhoneAlt /> Talk to Counsellor
             </a>
