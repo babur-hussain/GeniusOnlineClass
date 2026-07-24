@@ -33,7 +33,8 @@ export const MobileDrawer = ({ isOpen, onClose }) => {
 
   useEffect(() => {
     onClose();
-  }, [location.pathname, onClose]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.pathname]);
 
   return (
     <AnimatePresence>
