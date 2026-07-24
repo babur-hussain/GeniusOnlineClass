@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  # Frontend Application
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    restart: always
+    networks:
+      - genius-network
+
+  # Placeholder for Backend Application
+  # backend:
+  #   build:
+  #     context: ./backend
+  #     dockerfile: Dockerfile
+  #   ports:
+  #     - "5000:5000"
+  #   environment:
+  #     - NODE_ENV=production
+  #     - MONGO_URI=${MONGO_URI}
+  #   restart: always
+  #   networks:
+  #     - genius-network
+
+networks:
+  genius-network:
+    driver: bridge

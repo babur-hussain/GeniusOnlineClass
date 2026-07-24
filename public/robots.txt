@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Disallow private areas
+Disallow: /admin/
+Disallow: /student/
+Disallow: /parent/
+Disallow: /api/
+
+# Sitemap location
+Sitemap: https://geniusclasses.com/sitemap.xml
