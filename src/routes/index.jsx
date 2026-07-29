@@ -12,6 +12,7 @@ const PageLoader = () => (
 );
 
 const Home = lazy(() => import('../pages/Home').then(module => ({ default: module.Home })));
+const AnswerPage = lazy(() => import('../pages/AnswerPage').then(module => ({ default: module.AnswerPage })));
 
 // --- Auth Routes (Lazy Loaded) ---
 const Login = lazy(() => import('../pages/Auth/Login').then(module => ({ default: module.Login })));
@@ -32,6 +33,7 @@ export const AppRoutes = () => {
         {/* Public Routes with Navbar */}
         <Route element={<PublicLayout />}>
           <Route path="/" element={<Home />} />
+          <Route path="/ask" element={<AnswerPage />} />
         </Route>
 
         {/* Public Auth Routes */}

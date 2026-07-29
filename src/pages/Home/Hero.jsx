@@ -2,6 +2,9 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Container } from '../../components/ui/Container';
 import { AiChatBar } from '../../components/ui/AiChatBar';
+import { AnimatedBackground } from './AnimatedBackground';
+import { FloatingIcons } from '../../components/ui/FloatingIcons';
+import { QuickActions } from '../../components/ui/QuickActions';
 
 export const Hero = () => {
   const letterVariants = {
@@ -19,14 +22,9 @@ export const Hero = () => {
   };
 
   return (
-    <section className="relative min-h-[85svh] sm:min-h-[90svh] flex flex-col items-center justify-center pt-16 sm:pt-20 pb-8 overflow-hidden bg-gradient-to-b from-white via-blue-50/30 to-white">
-      {/* Vibrant animated background blobs — smaller on mobile */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-10 left-5 w-48 sm:w-80 h-48 sm:h-80 bg-blue-200/40 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute top-32 right-5 sm:right-20 w-40 sm:w-72 h-40 sm:h-72 bg-pink-200/30 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
-        <div className="absolute bottom-20 left-1/3 w-56 sm:w-96 h-56 sm:h-96 bg-yellow-100/30 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '2s' }}></div>
-        <div className="absolute bottom-32 right-1/4 w-40 sm:w-64 h-40 sm:h-64 bg-green-100/30 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '0.5s' }}></div>
-      </div>
+    <section className="relative min-h-[85svh] sm:min-h-[90svh] flex flex-col items-center justify-center pt-16 sm:pt-20 pb-16 overflow-hidden">
+      <AnimatedBackground />
+      <FloatingIcons />
       
       <Container className="relative z-10 w-full flex flex-col items-center justify-center px-4">
         
@@ -49,15 +47,16 @@ export const Hero = () => {
             initial={{ opacity: 0, x: 15 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.7, duration: 0.5 }}
-            className="absolute -bottom-1 sm:-bottom-4 md:-bottom-6 right-0 sm:right-6 md:right-10 text-lg sm:text-2xl md:text-4xl text-google-blue font-bold tracking-tight"
+            className="absolute -bottom-6 sm:-bottom-10 md:-bottom-14 right-0 sm:right-6 md:right-10 text-xl sm:text-3xl md:text-5xl text-white/90 font-bold tracking-tight drop-shadow-[0_0_15px_rgba(255,255,255,0.5)]"
           >
             Online Class
           </motion.p>
         </div>
 
         {/* AI Chat Bar */}
-        <div className="w-full mt-6 sm:mt-10 md:mt-16">
+        <div className="w-full mt-4 sm:mt-8 md:mt-12 z-20">
           <AiChatBar />
+          <QuickActions />
         </div>
 
       </Container>
